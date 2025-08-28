@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Xoş gəldiniz, {{ user.get_full_name }} (Müəllim)</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <h4>Sizin dərslər</h4>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Dərs adı</th>
+                        <th>Vaxt</th>
+                        <th>Qalan yerlər</th>
+                        <th>Məkan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for lesson in lessons %}
+                    <tr>
+                        <td>{{ lesson.name }}</td>
+                        <td>{{ lesson.time }}</td>
+                        <td>{{ lesson.remaining_spots }}/{{ lesson.total_spots }}</td>
+                        <td>{{ lesson.location }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">Hələ dərs əlavə etməmisiniz.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <a href="{% url 'add_lesson' %}" class="btn btn-primary">Yeni dərs əlavə et</a>
+    </div>
+</div>
+{% endblock %}

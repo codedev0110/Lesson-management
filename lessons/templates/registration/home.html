@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="jumbotron">
+    <h1 class="display-4">Dərs Qeydiyyat Sistemi</h1>
+    <p class="lead">Müəllimlər dərs əlavə edə, şagirdlər isə dərslərə yazıla bilərlər.</p>
+    
+    {% if not user.is_authenticated %}
+        <hr class="my-4">
+        <p>Başlamaq üçün qeydiyyatdan keçin və ya daxil olun.</p>
+        <a class="btn btn-primary btn-lg" href="{% url 'signup' %}" role="button">Qeydiyyat</a>
+        <a class="btn btn-outline-primary btn-lg" href="{% url 'login' %}" role="button">Giriş</a>
+    {% else %}
+        <hr class="my-4">
+        <a class="btn btn-primary btn-lg" href="{% url 'dashboard' %}" role="button">Panelə gedin</a>
+    {% endif %}
+</div>
+{% endblock %}

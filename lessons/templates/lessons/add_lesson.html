@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Yeni Dərs Əlavə Et</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        {{ form.name.label_tag }}
+        {{ form.name }}
+    </div>
+    <div class="mb-3">
+        {{ form.time.label_tag }}
+        {{ form.time }}
+    </div>
+    <div class="mb-3">
+        {{ form.total_spots.label_tag }}
+        {{ form.total_spots }}
+    </div>
+    <div class="mb-3">
+        {{ form.location.label_tag }}
+        {{ form.location }}
+    </div>
+    <button type="submit" class="btn btn-primary">Dərs əlavə et</button>
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary">Ləğv et</a>
+</form>
+{% endblock %}
